@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ARWA ❤️</title>
+    <style>
+        body {
+            font-family: "Cairo", sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            overflow-x: hidden;
+            background: linear-gradient(120deg, #ffe6f2, #ffb6c1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .page {
+            display: none;
+            padding: 50px 20px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+            to {
+                opacity: 1
+            }
+        }
+        
+        .slider {
+            width: 80%;
+            max-width: 600px;
+            margin: 30px auto;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slides {
+            width: 100%;
+            display: none;
+            border-radius: 15px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        h1,
+        h2,
+        h3 {
+            color: #d6004c;
+            animation: fadeInText 2s ease;
+        }
+        
+        p {
+            font-size: 22px;
+            color: #b3003b;
+            width: 80%;
+            margin: 20px auto;
+            animation: fadeInText 3s ease;
+        }
+        
+        @keyframes fadeInText {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        textarea {
+            width: 80%;
+            height: 120px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #ff7ea5;
+            font-size: 18px;
+        }
+        
+        button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 18px;
+            background: #ff4d79;
+            border: none;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #d6004c;
+        }
+        
+        .hearts,
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .heart,
+        .star {
+            position: absolute;
+            opacity: 0.8;
+            animation: float 6s linear infinite;
+        }
+        
+        .heart {
+            color: #ff3366;
+            font-size: 25px;
+        }
+        
+        .star {
+            color: #fff;
+            font-size: 15px;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+            }
+            100% {
+                transform: translateY(-10vh) translateX(30px);
+            }
+        }
+        
+        #showAnswers {
+            font-size: 20px;
+            color: #b3003b;
+            margin-top: 20px;
+            text-align: right;
+            direction: rtl;
+        }
+        
+        #musicControl {
+            margin-top: 10px;
+            padding: 8px 20px;
+            font-size: 16px;
+            border-radius: 10px;
+            background: #ff7ea5;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        
+        #musicControl:hover {
+            background: #d6004c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="stars" id="stars"></div>
+
+    <audio id="bgMusic" loop>
+  <source src="C:\Users\DELL\OneDrive\Desktop\موقع\موسيقه_بسلم_عليك.mp3" type="audio/mp3">
+</audio>
+    <button id="musicControl" onclick="toggleMusic()">تشغيل/إيقاف الموسيقى 🎵</button>
+
+    <div class="page active" id="page1">
+        <h1>ARWA ❤️</h1>
+        <h2>مرحباً يا جميلة 🌸</h2>
+        <p>الموقع ده معمول مخصوص ليكي… انتي معاكي المهندس أحمد يعني مش اي حد طبعا ❤️</p>
+        <div class="slider" id="slider">
+            <img class="slides" src="https://i.ibb.co/2t5F1Lz/love1.jpg">
+            <img class="slides" src="https://i.ibb.co/X2B9X0x/love2.jpg">
+            <img class="slides" src="https://i.ibb.co/3M9jG6m/love3.jpg">
+        </div>
+        <button onclick="startGame()">ابدئي يا قمر 🌸</button>
+    </div>
+
+    <div class="page" id="page2">
+        <h2>1/ إنتِي بتحبيني قد إيه؟ ❤️</h2>
+        <textarea id="q1"></textarea>
+        <button onclick="validate(1)">التالي</button>
+    </div>
+    <div class="page" id="page3">
+        <h2>2/ أكتر حاجة بتحبيها فيَّ؟ 🤴</h2>
+        <textarea id="q2"></textarea>
+        <button onclick="validate(2)">التالي</button>
+    </div>
+    <div class="page" id="page4">
+        <h2>3/ لو رجع الزمن هل تقبلي بيا ولا لا؟ 🥹</h2>
+        <textarea id="q3"></textarea>
+        <button onclick="validate(3)">التالي</button>
+    </div>
+    <div class="page" id="page5">
+        <h2>4/ اوصفيني بجملة واحدة؟ 💗</h2>
+        <textarea id="q4"></textarea>
+        <button onclick="validate(4)">التالي</button>
+    </div>
+    <div class="page" id="page6">
+        <h2>5/ كيف بتعرفي لو اتضايقت من حاجة؟ 🤨🤔</h2>
+        <textarea id="q5"></textarea>
+        <button onclick="validate(5)">التالي</button>
+    </div>
+
+    <div class="page" id="page7">
+        <h1>بحبك يا أروى ❤️</h1>
+        <p>خلصتِ يا روحي وكل إجابة منك عندي بالدنيا… إنتي حياتي كلها ✨</p>
+        <div id="showAnswers"></div>
+        <button onclick="restart()">اعيدي اللعب 🌸</button>
+    </div>
+
+    <script>
+        let slideIndex = 0;
+        const slides = document.getElementsByClassName("slides");
+
+        function showSlides() {
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.opacity = "0";
+                slides[i].style.display = "block";
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {
+                slideIndex = 1;
+            }
+            slides[slideIndex - 1].style.opacity = "1";
+            setTimeout(showSlides, 3000);
+        }
+
+        function createHearts() {
+            const container = document.getElementById("hearts");
+            setInterval(() => {
+                let heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.innerHTML = "❤️";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = (20 + Math.random() * 25) + "px";
+                container.appendChild(heart);
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 400);
+        }
+        createHearts();
+
+        function createStars() {
+            const container = document.getElementById("stars");
+            setInterval(() => {
+                let star = document.createElement("div");
+                star.classList.add("star");
+                star.innerHTML = "✨";
+                star.style.left = Math.random() * 100 + "vw";
+                star.style.fontSize = (10 + Math.random() * 10) + "px";
+                container.appendChild(star);
+                setTimeout(() => {
+                    star.remove();
+                }, 6000);
+            }, 600);
+        }
+        createStars();
+        let currentPage = 1;
+        let answers = {};
+
+        function startGame() {
+            document.getElementById("bgMusic").play();
+            nextPage();
+            showSlides();
+        }
+
+        function nextPage() {
+            document.getElementById("page" + currentPage).classList.remove("active");
+            currentPage++;
+            document.getElementById("page" + currentPage).classList.add("active");
+        }
+
+        function validate(q) {
+            let val = document.getElementById("q" + q).value.trim();
+            if (val === "") {
+                alert("لازم تكتبي إجابة يا روحي ❤️");
+                return;
+            }
+            answers["q" + q] = val;
+            if (currentPage === 6) {
+                nextPage();
+                displayAnswers();
+            } else {
+                nextPage();
+            }
+        }
+
+        function displayAnswers() {
+            let container = document.getElementById("showAnswers");
+            container.innerHTML = "<h3>إجاباتك الجميلة 🌸:</h3>";
+            for (let i = 1; i <= 5; i++) {
+                container.innerHTML += "<b>السؤال " + i + ":</b> " + answers["q" + i] + "<br><br>";
+            }
+        }
+
+        function restart() {
+            location.reload();
+        }
+
+        function toggleMusic() {
+            let music = document.getElementById("bgMusic");
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+        // التحكم بالموسيقى
+        function toggleMusic() {
+            let music = document.getElementById("bgMusic");
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+    </script>
+</body>
+
+</html>
